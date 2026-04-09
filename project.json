@@ -1,0 +1,23 @@
+{
+  "overview": "UltraTracking is a modern telematics platform for high-frequency vehicle tracking, fuel monitoring, engine-hour calculation, and fleet management. It supports admin and customer role separation via Internet Identity, with all data stored in Motoko canister stable memory.",
+  "features": [
+    "Device registry with IMEI, vehicle number, model, fuel capacity, and calibration table",
+    "Telemetry log ingestion and storage in canister stable memory with time-range queries",
+    "Engine-hour calculation using ignition ON/OFF transition logic",
+    "Fuel level monitoring with moving average smoothing and theft detection alerts",
+    "Fuel calibration UI with voltage-to-liter mapping and linear interpolation",
+    "Customer management with subscription expiry, device linking, and auto-disable",
+    "Admin dashboard with live-polling refresh every 30 seconds",
+    "Admin and customer role separation via Internet Identity and authorization extension"
+  ],
+  "category": "productivity",
+  "tags": [
+    "telematics",
+    "fleet-management",
+    "vehicle-tracking",
+    "fuel-monitoring",
+    "iot",
+    "admin-dashboard"
+  ],
+  "last_updated": "2026-04-08T17:19:02.768Z"
+}

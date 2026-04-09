@@ -1,0 +1,117 @@
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type TheftAlert = 
+ record {
+   alert_id: text;
+   detected_at: int;
+   device_id: text;
+   drop_percent: float64;
+   fuel_after: float64;
+   fuel_before: float64;
+   is_safe: bool;
+   time_window_seconds: float64;
+ };
+type TelemetryEntry = 
+ record {
+   device_id: text;
+   fuel_level_raw: float64;
+   fuel_liters: float64;
+   ignition_status: bool;
+   latitude: float64;
+   longitude: float64;
+   speed: float64;
+   time: int;
+ };
+type SubscriptionStatus = 
+ variant {
+   Active;
+   Disabled;
+   Expired;
+ };
+type EngineHoursResult = 
+ record {
+   date_range_end: int;
+   date_range_start: int;
+   device_id: text;
+   total_hours: float64;
+ };
+type DeviceStatusInfo = 
+ record {
+   device_id: text;
+   engine_hours_today: float64;
+   has_theft_alert: bool;
+   last_telemetry: opt TelemetryEntry;
+   subscription_status: SubscriptionStatus;
+ };
+type Device = 
+ record {
+   calibration_data: vec record {
+                           float64;
+                           float64;
+                         };
+   created_at: int;
+   customer_id: opt text;
+   device_id: text;
+   device_model: text;
+   fuel_capacity_liters: float64;
+   imei: text;
+   vehicle_number: text;
+ };
+type Customer = 
+ record {
+   auto_disable: bool;
+   contact: text;
+   customer_id: text;
+   device_ids: vec text;
+   name: text;
+   principal_id: opt text;
+   subscription_expiry: int;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  addDeviceToCustomer: (customer_id: text, device_id: text) -> (bool);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  calculateEngineHours: (device_id: text, from_time: int, to_time: int) ->
+   (EngineHoursResult);
+  createCustomer: (name: text, contact: text, subscription_expiry: int) ->
+   (Customer);
+  createDevice: (imei: text, vehicle_number: text, device_model: text,
+   fuel_capacity_liters: float64) -> (Device);
+  deleteAlert: (alert_id: text) -> (bool);
+  deleteCustomer: (customer_id: text) -> (bool);
+  deleteDevice: (device_id: text) -> (bool);
+  getAllCustomers: () -> (vec Customer);
+  getAllDevices: () -> (vec Device);
+  getCallerUserRole: () -> (UserRole) query;
+  getCustomer: (customer_id: text) -> (opt Customer);
+  getDevice: (device_id: text) -> (opt Device);
+  getDeviceStatus: (device_id: text) -> (DeviceStatusInfo);
+  getDeviceStatusAll: () -> (vec DeviceStatusInfo);
+  getLatestTelemetry: (device_id: text) -> (opt TelemetryEntry);
+  getLogsForDevice: (device_id: text, from_time: int, to_time: int) ->
+   (vec TelemetryEntry);
+  getMovingAverageFuel: (device_id: text, window: nat) -> (float64);
+  getMyDevices: () -> (vec Device);
+  getSubscriptionStatus: (customer_id: text) -> (SubscriptionStatus);
+  getTheftAlerts: (device_id: opt text) -> (vec TheftAlert);
+  ingestTelemetry: (entry: TelemetryEntry) -> ();
+  isCallerAdmin: () -> (bool) query;
+  linearInterpolateFuel: (device_id: text, raw_voltage: float64) -> (float64);
+  linkDeviceToCustomer: (device_id: text, customer_id: text) -> (bool);
+  linkMyPrincipal: (customer_id: text) -> (bool);
+  markAlertSafe: (alert_id: text) -> (bool);
+  removeDeviceFromCustomer: (customer_id: text, device_id: text) -> (bool);
+  testInterpolation: (device_id: text, test_voltage: float64) ->
+   (opt float64);
+  updateCalibration: (device_id: text, points:
+   vec record {
+         float64;
+         float64;
+       }) -> (bool);
+  updateSubscription: (customer_id: text, expiry: int, auto_disable: 
+   bool) -> (bool);
+}

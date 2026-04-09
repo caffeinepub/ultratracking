@@ -1,0 +1,89 @@
+// Version: 1.0.0
+type Customer__544629606 =
+  {
+    auto_disable : Bool;
+    contact : Text;
+    customer_id : Text;
+    device_ids : [Text];
+    name : Text;
+    principal_id : ?Text;
+    subscription_expiry : Int
+  };
+type Customer__816036904 = Customer__544629606;
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Device__884012349 =
+  {
+    calibration_data : [(Float, Float)];
+    created_at : Int;
+    customer_id : ?Text;
+    device_id : Text;
+    device_model : Text;
+    fuel_capacity_liters : Float;
+    imei : Text;
+    vehicle_number : Text
+  };
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type TelemetryEntry__754540850 =
+  {
+    device_id : Text;
+    fuel_level_raw : Float;
+    fuel_liters : Float;
+    ignition_status : Bool;
+    latitude : Float;
+    longitude : Float;
+    speed : Float;
+    time : Int
+  };
+type TheftAlert__713056332 =
+  {
+    alert_id : Text;
+    detected_at : Int;
+    device_id : Text;
+    drop_percent : Float;
+    fuel_after : Float;
+    fuel_before : Float;
+    is_safe : Bool;
+    time_window_seconds : Float
+  };
+type UserRole__1054455867 = {#admin; #guest; #user};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1054455867>
+    };
+  stable customerList :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Customer__816036904]];
+      var elementIndex : Nat__490723111
+    };
+  stable deviceMap :
+    {
+      var root : Node__46230540<Text, Device__884012349>;
+      var size : Nat__490723111
+    };
+  stable telemAlerts :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?TheftAlert__713056332]];
+      var elementIndex : Nat__490723111
+    };
+  stable telemLogs :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?TelemetryEntry__754540850]];
+      var elementIndex : Nat__490723111
+    }
+};
